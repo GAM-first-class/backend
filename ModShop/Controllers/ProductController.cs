@@ -5,7 +5,7 @@ namespace ModShop.Controllers
 {
     [ApiController]
     [Route("Product")]
-    internal sealed class ProductController : ControllerBase
+    public sealed class ProductController : ControllerBase
     {
         private readonly IProductService ProductService;
 
