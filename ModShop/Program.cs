@@ -18,6 +18,8 @@ builder.Services.AddDbContext<ModShopDbContext>(options =>
 builder.Services.AddScoped<IProductService,ProductService >();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IBrandService, BrandService>();
+builder.Services.AddScoped<IFAQService, FAQService>();
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 var app = builder.Build();
 app.UseSwagger();
