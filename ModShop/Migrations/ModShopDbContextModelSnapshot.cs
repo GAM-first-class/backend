@@ -77,6 +77,31 @@ namespace ModShop.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("ModShop.Entities.FAQ", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Answer")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreateAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Question")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("FAQ");
+                });
+
             modelBuilder.Entity("ModShop.Entities.OrderAggregates.Order", b =>
                 {
                     b.Property<Guid>("Id")
