@@ -3,35 +3,42 @@
 namespace ModShop.Controllers;
 
 [ApiController]
+[Route("orders")]
 public sealed class OrderController : ControllerBase
 {
-    public void Submit()
+    [HttpPost("{orderId:int}/submit")]
+    public IActionResult Submit(int orderId)
     {
-
+        return NoContent();
     }
 
-    public void Cancel()
+    [HttpPost("{orderId:int}/cancel")]
+    public IActionResult Cancel(int orderId)
     {
-
+        return NoContent();
     }
 
-    public void Edit()
+    [HttpPut("{orderId:int}")]
+    public IActionResult Edit(int orderId)
     {
-
+        return NoContent();
     }
 
-    public void AddItem()
+    [HttpPost("{orderId:int}/products")]
+    public IActionResult AddItem(int orderId)
     {
-
+        return Created();
     }
 
-    public void EditItem() 
+    [HttpPut("{orderId:int}/products/{iproductId:int}")]
+    public IActionResult EditItem(int orderId, int productId)
     {
-
+        return NoContent();
     }
 
-    public void DeleteItem()
+    [HttpDelete("{orderId:int}/products/{productId:int}")]
+    public IActionResult DeleteItem(int orderId, int productId)
     {
-
+        return NoContent();
     }
 }

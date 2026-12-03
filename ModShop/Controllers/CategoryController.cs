@@ -1,17 +1,11 @@
-﻿using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Update.Internal;
-using Microsoft.Identity.Client;
+﻿using Microsoft.AspNetCore.Mvc;
 using ModShop.IServices;
-using ModShop.Services;
-using System.Runtime.InteropServices;
 
 namespace ModShop.Controllers
 {
     [ApiController]
     [Route("Category")]
-    internal sealed class CategoryController : ControllerBase
+    public sealed class CategoryController : ControllerBase
     {
         private readonly ICategoryService categoryService;
 
