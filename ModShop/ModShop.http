@@ -11,4 +11,6 @@ POST {{ModShop_HostAddress}}/Category/Create?description=Demo&isactive=true
 ###
 
 # FluentValidation: discount price greater than price returns 400.
+# In the console, look for the validation warning and the HTTP summary with status 400.
+# Set ModShop.Controllers.ProductController to Debug in appsettings.json to also see validation start.
 POST {{ModShop_HostAddress}}/Product/Create?name=Demo&description=Demo&price=100&discountprice=120&isactive=true

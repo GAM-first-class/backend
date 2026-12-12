@@ -10,10 +10,12 @@ namespace ModShop.Controllers
     public sealed class ProductController : ControllerBase
     {
         private readonly IProductService ProductService;
+        private readonly ILogger<ProductController> logger;
 
-        public ProductController(IProductService ProductService)
+        public ProductController(IProductService ProductService, ILogger<ProductController> logger)
         {
             this.ProductService = ProductService;
+            this.logger = logger;
         }
 
         [HttpPost]
@@ -21,9 +23,11 @@ namespace ModShop.Controllers
         public async Task<IActionResult> Create([FromQuery] CreateProductRequest request,
             [FromServices] IValidator<CreateProductRequest> validator, CancellationToken cancellationToken)
         {
+            logger.LogDebug("Validating product creation request.");
             var result = await validator.ValidateAsync(request, cancellationToken);
             if (!result.IsValid)
             {
+                logger.LogWarning("Product creation failed validation with {ErrorCount} errors.", result.Errors.Count);
                 foreach (var error in result.Errors)
                     ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
 
@@ -32,6 +36,7 @@ namespace ModShop.Controllers
 
             var key = ProductService.Create(request.Name, request.Description, request.Price,
                 request.DiscountPrice, request.CategoryId, request.BrandId, request.IsActive);
+            logger.LogInformation("Created product {ProductId}.", key);
             return Ok(key);
         }
         [HttpPut]
