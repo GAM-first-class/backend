@@ -204,11 +204,16 @@ namespace ModShop.Migrations
                     b.Property<int>("Price")
                         .HasColumnType("int");
 
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("BrandId");
 
                     b.HasIndex("CategoryId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Products");
                 });
@@ -304,6 +309,10 @@ namespace ModShop.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("ModShop.Entities.User", null)
+                        .WithMany("Wishlist")
+                        .HasForeignKey("UserId");
+
                     b.Navigation("Brand");
 
                     b.Navigation("Category");
@@ -324,6 +333,11 @@ namespace ModShop.Migrations
             modelBuilder.Entity("ModShop.Entities.OrderAggregates.Order", b =>
                 {
                     b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("ModShop.Entities.User", b =>
+                {
+                    b.Navigation("Wishlist");
                 });
 #pragma warning restore 612, 618
         }

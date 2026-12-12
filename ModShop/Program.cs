@@ -13,7 +13,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<ModShopDbContext>(options =>
     {
-        options.UseSqlServer("Server=.;Database=ModShopDb;Trusted_Connection=True;TrustServerCertificate=True;");
+        options.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=ModShop;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true");
     });
 builder.Services.AddScoped<IProductService,ProductService >();
 builder.Services.AddScoped<ICategoryService, CategoryService>();

@@ -14,6 +14,5 @@ namespace ModShop.Data
         public DbSet<OrderDetail> OrderDetails { get; set; }
         public DbSet<FAQ> FAQ { get; set; } = null!;
 
-
     }
 }

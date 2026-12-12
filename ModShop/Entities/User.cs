@@ -11,8 +11,9 @@ public class User
     public string PhoneNumber { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;
     public DateTime CreateDate{ get; set; }
-    public DateTime UpdateDate{ get; set; }
-    
+    public DateTime UpdateDate { get; set; }
+    public ICollection<Product> Wishlist { get; set; } = new List<Product>();
+
 
 
     public static User Create(string userName, string firstName, string lastName, string email, string phoneNumber, string password)
