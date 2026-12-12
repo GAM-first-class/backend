@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using FluentValidation;
+using ModShop.Dtos;
 using ModShop.IServices;
 
 namespace ModShop.Controllers
@@ -16,10 +18,20 @@ namespace ModShop.Controllers
 
         [HttpPost]
         [Route("Create")]
-        public IActionResult Create(string name, string description, int price, int discountprice
-            , Guid categoryid, Guid brandid, bool isactive)
+        public async Task<IActionResult> Create([FromQuery] CreateProductRequest request,
+            [FromServices] IValidator<CreateProductRequest> validator, CancellationToken cancellationToken)
         {
-            var key = ProductService.Create(name, description, price, discountprice, categoryid, brandid, isactive);
+            var result = await validator.ValidateAsync(request, cancellationToken);
+            if (!result.IsValid)
+            {
+                foreach (var error in result.Errors)
+                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+
+                return ValidationProblem(ModelState);
+            }
+
+            var key = ProductService.Create(request.Name, request.Description, request.Price,
+                request.DiscountPrice, request.CategoryId, request.BrandId, request.IsActive);
             return Ok(key);
         }
         [HttpPut]

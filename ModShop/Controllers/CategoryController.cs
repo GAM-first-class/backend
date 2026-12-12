@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ModShop.IServices;
+using System.ComponentModel.DataAnnotations;
 
 namespace ModShop.Controllers
 {
@@ -15,7 +16,8 @@ namespace ModShop.Controllers
         }
         [HttpPost]
         [Route("Create")]
-        public IActionResult Create(string name, string description, Guid? parentcategoryid, bool isactive)
+        public IActionResult Create(
+            [Required, StringLength(100)] string name, string description, Guid? parentcategoryid, bool isactive)
         {
             var category = categoryService.Create(name, description, parentcategoryid,isactive);
             return Ok(category);

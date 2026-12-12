@@ -6,6 +6,17 @@ namespace ModShop.Data
 {
     public sealed class ModShopDbContext(DbContextOptions<ModShopDbContext> options) : DbContext(options)
     {
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            // var product = modelBuilder.Entity<Product>();
+            //
+            // product.Property(x => x.Name).IsRequired().HasMaxLength(32);
+            
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(ModShopDbContext).Assembly);
+            
+            base.OnModelCreating(modelBuilder);
+        }
+
         public DbSet<Product> Products { get; set; } = null!;
         public DbSet<Category> Categories { get; set; } = null!;
         public DbSet<Brand> Brands { get; set; } = null!;

@@ -51,3 +51,4 @@ appsettings.Development.json
 
 # Local backend folder
 /backend/
+.idea/

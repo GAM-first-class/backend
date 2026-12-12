@@ -4,3 +4,11 @@ GET {{ModShop_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+# Data Annotations: missing name returns 400.
+POST {{ModShop_HostAddress}}/Category/Create?description=Demo&isactive=true
+
+###
+
+# FluentValidation: discount price greater than price returns 400.
+POST {{ModShop_HostAddress}}/Product/Create?name=Demo&description=Demo&price=100&discountprice=120&isactive=true
