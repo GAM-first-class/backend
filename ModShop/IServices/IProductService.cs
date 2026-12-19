@@ -13,5 +13,15 @@ namespace ModShop.IServices
         Product? Get(Guid id);
         List<Product> GetAll();
 
+        Product? GetSpecialOffer(Guid id);
+        List<Product> GetAllSpecialOffers();
+
+        Product? GetLatestProduct(Guid id);
+        List<Product> GetAllLatestProducts();
+
+        Product? GetNewestProduct(Guid id);
+        List<Product> GetAllNewProducts();
+
+        List<Product> GetAllBestSellingProducts(); 
     }
 }

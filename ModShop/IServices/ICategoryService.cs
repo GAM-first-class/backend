@@ -9,5 +9,8 @@ namespace ModShop.IServices
         void Delete(Guid Id);
         Category? Get (Guid Id);
         List<Category> GetAll();
+        List<Category> GetAllActive();
+        List<Category> GetMainCategories();
+        List<Category> GetSubCategories(Guid parentCategoryId);
     }
 }

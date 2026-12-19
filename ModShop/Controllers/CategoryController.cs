@@ -50,5 +50,31 @@ namespace ModShop.Controllers
             var readall = categoryService.GetAll();
             return Ok(readall);
         }
+
+        [HttpGet]
+        [Route("GetAllActive")]
+        public IActionResult GetAllActive()
+        {
+            var readall = categoryService.GetAllActive();
+            return Ok(readall);
+        }
+
+        [HttpGet]
+        [Route("GetMainCategories")]
+        public IActionResult GetMainCategories()
+        {
+            var readall = categoryService.GetMainCategories();
+            return Ok(readall);
+        }
+
+        [HttpGet]
+        [Route("GetSubCategories")]
+        public IActionResult GetSubCategories(Guid parentCategoryId)
+        {
+            var readall = categoryService.GetSubCategories(parentCategoryId);
+            return Ok(readall);
+        }
     }
 }
+    
+

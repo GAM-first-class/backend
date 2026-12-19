@@ -1,6 +1,6 @@
 ﻿namespace ModShop.Entities
 {
-    public sealed class FAQ
+    public sealed class Faq
     {
         public Guid Id { get; set; }
         public string Question { get; set; }

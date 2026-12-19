@@ -7,7 +7,7 @@ namespace ModShop.Controllers
 {
     [ApiController]
     [Route("Brand")]
-    internal sealed class BrandController : ControllerBase
+    public sealed class BrandController : ControllerBase
     {
         private readonly IBrandService brandService;
 
