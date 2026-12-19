@@ -4,17 +4,17 @@ using ModShop.IServices;
 
 namespace ModShop.Services
 {
-    internal sealed class FAQService : IFAQService
+    internal sealed class FaqService : IFaqService
     {
         private readonly ModShopDbContext DBContext;
 
-        public FAQService(ModShopDbContext DBContext)
+        public FaqService(ModShopDbContext DBContext)
         {
             this.DBContext = DBContext;
         }
         public Guid Create(string question, string answer, bool isactive)
         {
-            var fAQ = FAQ.Create(question, answer, isactive);
+            var fAQ = Faq.Create(question, answer, isactive);
             DBContext.Add(fAQ);
             DBContext.SaveChanges();
             return fAQ.Id;
@@ -27,13 +27,13 @@ namespace ModShop.Services
             DBContext.SaveChanges();
         }
 
-        public FAQ? Get(Guid id)
+        public Faq? Get(Guid id)
         {
             var read = DBContext.FAQ.Where(d => d.Id == id).FirstOrDefault();
             return read;
         }
 
-        public List<FAQ> GetAll()
+        public List<Faq> GetAll()
         {
             var readall = DBContext.FAQ.ToList();
             return readall;

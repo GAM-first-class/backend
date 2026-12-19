@@ -2,13 +2,13 @@
 
 namespace ModShop.IServices
 {
-    public interface IFAQService
+    public interface IFaqService
     {
         Guid Create(string question, string answer, bool isactive);
 
         void Update(Guid id, string question, string answer, bool isactive);
         void Delete(Guid id);
-        FAQ? Get(Guid id);
-        List<FAQ> GetAll();
+        Faq? Get(Guid id);
+        List<Faq> GetAll();
     }
 }

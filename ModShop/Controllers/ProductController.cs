@@ -5,7 +5,7 @@ namespace ModShop.Controllers
 {
     [ApiController]
     [Route("Product")]
-    internal sealed class ProductController : ControllerBase
+    public sealed class ProductController : ControllerBase
     {
         private readonly IProductService ProductService;
 
@@ -49,6 +49,61 @@ namespace ModShop.Controllers
         public IActionResult GETAll()
         {
             var readall = ProductService.GetAll();
+            return Ok(readall);
+        }
+
+        [HttpGet]
+        [Route("GetSpecialOffer")]
+        public IActionResult GetSpecialOffer(Guid Id)
+        {
+            var read = ProductService.GetSpecialOffer(Id);
+            return Ok(read);
+        }
+
+        [HttpGet]
+        [Route("GetAllSpecialOffer")]
+        public IActionResult GetAllSpecialOffer()
+        {
+            var readall = ProductService.GetAllSpecialOffers();
+            return Ok(readall);
+        }
+
+        [HttpGet]
+        [Route("GetLatestProduct")]
+        public IActionResult GetLatestProduct(Guid Id)
+        {
+            var read = ProductService.GetLatestProduct(Id);
+            return Ok(read);
+        }
+
+        [HttpGet]
+        [Route("GetAllLatestProducts")]
+        public IActionResult GetAllLatestProducts()
+        {
+            var readall = ProductService.GetAllLatestProducts();
+            return Ok(readall);
+        }
+        [HttpGet]
+        [Route("GetNewestProduct")]
+        public IActionResult GetNewestProduct(Guid Id)
+        {
+            var read = ProductService.GetNewestProduct(Id);
+            return Ok(read);
+        }
+
+        [HttpGet]
+        [Route("GetAllNewProducts")]
+        public IActionResult GetAllNewProducts()
+        {
+            var readall = ProductService.GetAllNewProducts();
+            return Ok(readall);
+        }
+
+        [HttpGet]
+        [Route("GetAllBestSellingProducts")]
+        public IActionResult GetAllBestSellingProducts()
+        {
+            var readall = ProductService.GetAllBestSellingProducts();
             return Ok(readall);
         }
     }
