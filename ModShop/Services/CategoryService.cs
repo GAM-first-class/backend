@@ -47,5 +47,32 @@ namespace ModShop.Services
             DBContext.Categories.Update(category);
             DBContext.SaveChanges();
         }
+        public List<Category> GetAllActive()
+        {
+            var readall = DBContext.Categories
+                .Where(c => c.IsActive)
+                .ToList();
+
+            return readall;
+        }
+
+        public List<Category> GetMainCategories()
+        {
+            var readall = DBContext.Categories
+                .Where(c => c.IsActive && c.ParentCategoryId == null)
+                .ToList();
+
+            return readall;
+        }
+
+        public List<Category> GetSubCategories(Guid parentCategoryId)
+        {
+            var readall = DBContext.Categories
+                .Where(c => c.IsActive &&
+                            c.ParentCategoryId == parentCategoryId)
+                .ToList();
+
+            return readall;
+        }
     }
 }

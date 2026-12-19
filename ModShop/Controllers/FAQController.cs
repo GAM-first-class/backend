@@ -6,7 +6,7 @@ namespace ModShop.Controllers
 {
     [ApiController]
     [Route("FAQService")]
-    internal sealed class FAQController : ControllerBase
+     public sealed class FAQController : ControllerBase
     {
         private readonly IFAQService fAQService;
 
